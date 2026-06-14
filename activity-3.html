@@ -3,25 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Marathon Digital Lab – Weekly Planner</title>
+    <title>Race Training Lab – Weekly Planner</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <style>
         .energy-accent { background: linear-gradient(135deg, #ea580c 0%, #f59e0b 100%); }
         .header-bg { background: #111827; border-bottom: 3px solid #ea580c; }
         .day-card { transition: all 0.2s; }
         .day-card:hover { transform: translateY(-2px); }
-        .progress-bar { transition: width 0.4s ease; }
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #0f172a; }
-        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 99px; }
-        @keyframes slide-in { from { opacity:0; transform:translateY(8px);} to { opacity:1; transform:translateY(0);} }
+        ::-webkit-scrollbar { width:6px; }
+        ::-webkit-scrollbar-track { background:#0f172a; }
+        ::-webkit-scrollbar-thumb { background:#334155; border-radius:99px; }
+        @keyframes slide-in { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
         .animate-in { animation: slide-in 0.25s ease-out; }
-        @media print { .no-print { display:none!important; } }
+        @media print { .no-print{display:none!important} }
     </style>
 </head>
 <body class="bg-slate-900 font-sans text-slate-100 min-h-screen">
 
-<!-- Header -->
 <header class="header-bg text-white py-5 px-6 shadow-xl">
     <div class="max-w-6xl mx-auto">
         <div class="flex items-center gap-3">
@@ -31,8 +29,8 @@
                 </svg>
             </div>
             <div>
-                <h1 class="text-xl font-extrabold uppercase tracking-tight">Marathon Digital Lab</h1>
-                <p class="text-slate-400 text-xs uppercase tracking-widest mt-0.5">18-Week Training Planner</p>
+                <h1 class="text-xl font-extrabold uppercase tracking-tight">Race Training Lab</h1>
+                <p class="text-slate-400 text-xs uppercase tracking-widest mt-0.5">Training Planner</p>
             </div>
         </div>
         <nav class="flex gap-6 mt-4 border-b border-slate-800 no-print" aria-label="Activities">
@@ -46,52 +44,54 @@
 <main class="max-w-6xl mx-auto p-4 md:p-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
 
     <!-- LEFT: Controls -->
-    <section class="lg:col-span-1 flex flex-col gap-5" aria-labelledby="planner-heading">
+    <section class="lg:col-span-1 flex flex-col gap-5">
 
-        <!-- Goal input -->
         <div class="bg-slate-800 p-5 rounded-2xl border border-slate-700 shadow-xl">
-            <h2 id="planner-heading" class="text-sm font-black tracking-tight text-orange-400 uppercase border-b border-slate-700 pb-3 mb-4">⚙️ Plan Settings</h2>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2" for="goalHours">Goal Marathon Time (hrs)</label>
-            <input type="number" id="goalHours" min="2.5" max="7" step="0.25" value="4.0"
-                   oninput="renderWeek()"
-                   class="w-full px-4 py-3 bg-slate-900 border-2 border-slate-700 text-orange-400 font-bold text-xl rounded-xl focus:outline-none focus:border-orange-500 transition-colors">
-            <div class="flex gap-2 mt-2">
-                <div class="flex bg-slate-900 rounded-lg border border-slate-700 p-0.5 gap-0.5" role="group" aria-label="Distance units">
-                    <button id="unitKm" onclick="setUnit('km')" class="text-xs font-bold px-3 py-1.5 rounded-md bg-orange-500 text-white cursor-pointer" aria-pressed="true">km</button>
-                    <button id="unitMi" onclick="setUnit('mi')" class="text-xs font-bold px-3 py-1.5 rounded-md text-slate-400 hover:text-white cursor-pointer" aria-pressed="false">mi</button>
+            <div class="flex items-center gap-2 mb-4 border-b border-slate-700 pb-3">
+                <h2 class="text-sm font-black tracking-tight text-orange-400 uppercase">⚙️ Plan Settings</h2>
+                <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-400 border border-orange-500/30 ml-auto" id="raceBadge">Marathon</span>
+            </div>
+
+            <div class="flex flex-col gap-3">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2" for="goalHours">Goal Finish Time (hrs)</label>
+                    <input type="number" id="goalHours" min="0.2" max="30" step="0.25" value="4.0" oninput="renderWeek()"
+                           class="w-full px-4 py-3 bg-slate-900 border-2 border-slate-700 text-orange-400 font-bold text-xl rounded-xl focus:outline-none focus:border-orange-500 transition-colors">
                 </div>
-                <button onclick="printPlan()" class="flex-1 flex items-center justify-center gap-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-300 text-xs font-semibold px-3 py-2 rounded-lg transition-colors cursor-pointer no-print">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-                    Print
-                </button>
+                <div class="flex gap-2">
+                    <div class="flex bg-slate-900 rounded-lg border border-slate-700 p-0.5 gap-0.5" role="group">
+                        <button id="unitKm" onclick="setUnit('km')" class="text-xs font-bold px-3 py-1.5 rounded-md bg-orange-500 text-white cursor-pointer" aria-pressed="true">km</button>
+                        <button id="unitMi" onclick="setUnit('mi')" class="text-xs font-bold px-3 py-1.5 rounded-md text-slate-400 hover:text-white cursor-pointer" aria-pressed="false">mi</button>
+                    </div>
+                    <button onclick="printPlan()" class="flex-1 flex items-center justify-center gap-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-300 text-xs font-semibold px-3 py-2 rounded-lg transition-colors cursor-pointer no-print">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                        Print
+                    </button>
+                </div>
             </div>
         </div>
 
         <!-- Week selector -->
         <div class="bg-slate-800 p-5 rounded-2xl border border-slate-700 shadow-xl">
             <div class="flex justify-between items-center mb-3">
-                <h3 class="text-sm font-black text-white uppercase tracking-tight">Week <span id="weekLabel">1</span> of 18</h3>
+                <h3 class="text-sm font-black text-white uppercase tracking-tight">Week <span id="weekLabel">1</span> of <span id="totalWeeksLabel">18</span></h3>
                 <div class="flex gap-1 no-print">
-                    <button onclick="navigate(-1)" id="btnPrev" class="p-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-300 transition-colors cursor-pointer disabled:opacity-30" aria-label="Previous week">
+                    <button onclick="navigate(-1)" id="btnPrev" class="p-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-300 transition-colors cursor-pointer" aria-label="Previous week">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
                     </button>
-                    <button onclick="navigate(1)"  id="btnNext" class="p-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-300 transition-colors cursor-pointer disabled:opacity-30" aria-label="Next week">
+                    <button onclick="navigate(1)" id="btnNext" class="p-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-300 transition-colors cursor-pointer" aria-label="Next week">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                     </button>
                 </div>
             </div>
+            <div class="flex flex-wrap gap-1 mb-4" id="weekGrid" role="group" aria-label="Select week"></div>
 
-            <!-- Week pill grid -->
-            <div class="grid grid-cols-6 gap-1 mb-4" id="weekGrid" role="group" aria-label="Select week"></div>
-
-            <!-- Phase indicator -->
             <div class="bg-slate-900 rounded-xl p-3 border border-slate-700">
                 <p class="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-1">Current Phase</p>
                 <p class="text-sm font-black text-orange-400" id="phaseLabel">Base Building</p>
                 <p class="text-xs text-slate-400 mt-0.5" id="phaseFocus">Establish aerobic base</p>
             </div>
 
-            <!-- Week stats -->
             <div class="mt-3 grid grid-cols-3 gap-2">
                 <div class="bg-slate-900 rounded-xl p-2.5 border border-slate-700 text-center">
                     <p class="text-[10px] font-bold text-slate-400 uppercase mb-1">Total</p>
@@ -107,11 +107,10 @@
                 </div>
             </div>
 
-            <!-- 18-week mileage progress bar -->
             <div class="mt-4">
                 <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-2">Plan Progress</p>
                 <div class="h-2 bg-slate-700 rounded-full overflow-hidden">
-                    <div class="h-full bg-orange-500 rounded-full progress-bar" id="progressBar" style="width:5.5%"></div>
+                    <div class="h-full bg-orange-500 rounded-full transition-all duration-400" id="progressBar" style="width:5%"></div>
                 </div>
             </div>
         </div>
@@ -123,21 +122,17 @@
         </div>
     </section>
 
-    <!-- RIGHT: 7-day schedule -->
+    <!-- RIGHT: Day cards -->
     <section class="lg:col-span-2 flex flex-col gap-4" aria-live="polite" aria-atomic="true">
         <div class="flex justify-between items-center">
-            <h2 class="text-lg font-black text-white uppercase tracking-tight" id="weekTitle">Week 1 — Base Building</h2>
+            <h2 class="text-lg font-black text-white uppercase tracking-tight" id="weekTitle">Week 1</h2>
             <div class="flex gap-2 no-print">
                 <button onclick="navigate(-1)" class="text-xs font-bold px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 hover:text-white hover:border-slate-500 transition-colors cursor-pointer">← Prev</button>
                 <button onclick="navigate(1)"  class="text-xs font-bold px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 hover:text-white hover:border-slate-500 transition-colors cursor-pointer">Next →</button>
             </div>
         </div>
-
-        <!-- Day cards grid -->
         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 animate-in" id="dayGrid"></div>
-
-        <!-- Coaching tip for the week -->
-        <div class="bg-slate-800 border border-slate-700 rounded-2xl p-5 mt-2">
+        <div class="bg-slate-800 border border-slate-700 rounded-2xl p-5 mt-1">
             <h3 class="text-sm font-black text-white uppercase mb-2">🧠 Weekly Coaching Focus</h3>
             <p class="text-sm text-slate-300 leading-relaxed" id="coachingTip"></p>
         </div>
@@ -145,220 +140,288 @@
 </main>
 
 <script>
-    // ── Data ──────────────────────────────────────────────────────────────────
-    // [phase, focus, longRunKm, easyA, qualityKm, easyB, easyC, coachingTip]
-    const PLAN = [
-        ["Base Building",  "Establish rhythm & aerobic base",       18,  8,  9,  7,  5, "Keep all runs truly easy — if you can't hold a conversation, slow down. This week is about building the habit, not the fitness. Nail your sleep and hydration."],
-        ["Base Building",  "Build consistency, aerobic economy",    20,  9,  9,  8,  5, "Introduce a fartlek on the quality day — 6×1 min surges within an easy run. Don't force pace. Let speed come from looseness, not effort."],
-        ["Base Building",  "Progressive overload — first big week", 22,  9, 10,  8,  6, "Your longest run to date. Slow the first third down by 30 sec/km. The aerobic system needs time to adapt. Strides on Saturday sharpen leg turnover without accumulating fatigue."],
-        ["Base Building",  "Recovery — protect your adaptation",    17,  7,  8,  6,  4, "Cutback week. Don't make up missed miles. The adaptation happens during recovery, not during the run. Sleep in. Foam roll. Eat well."],
-        ["Build Phase",    "Introduce marathon-pace work",          24, 10, 11,  8,  6, "First structured tempo this week. Keep it controlled — you should be able to say short phrases. If you can't, you're going too hard. Nail the easy days so the quality session lands."],
-        ["Build Phase",    "Lift tempo effort, back-to-back days",  25, 10, 12,  9,  6, "Introduce back-to-back easy runs (Thu/Fri) to simulate late-race leg fatigue. The long run on tired legs teaches your body to run economically under stress."],
-        ["Build Phase",    "Peak build week — biggest load so far", 27, 11, 12, 10,  6, "This is your hardest week yet. The quality session matters less than completing the long run feeling in control. If anything must be skipped, make it a short easy run."],
-        ["Build Phase",    "Recovery — earned rest before phase 3", 22,  8,  9,  7,  5, "Your second cutback. The body is consolidating the load from the last 3 weeks. An easy 22km long run reinforces the aerobic base without digging deeper."],
-        ["Peak Dev",       "Marathon specificity begins",           28, 11, 13,  9,  7, "Start inserting marathon-pace miles into your long run: km 10–16 at goal race pace. This teaches your legs to lock onto that effort automatically on race day."],
-        ["Peak Dev",       "High volume — cruise intervals",        30, 12, 13, 10,  7, "Cruise intervals on quality day: 3×3km at tempo effort with 90 sec recovery. These build lactate clearance. The 30km long run is a massive confidence builder."],
-        ["Peak Dev",       "Volume peak — trust the process",       32, 12, 14, 10,  7, "Your biggest week. 32km long run is the psychological peak — after this, nothing will feel as hard in the race. Run it relaxed. Last 5km at marathon pace if you feel good."],
-        ["Peak Dev",       "Recovery — absorb the peak block",      26,  9, 10,  8,  5, "Third cutback. Your legs feel flat — that's normal. Don't panic and add miles. The fitness is there; your body needs 10–14 days to fully absorb heavy training."],
-        ["Peak Volume",    "Final big training block",              34, 12, 14, 11,  7, "Second biggest long run. Practice your entire race-day routine: same breakfast time, same gels, same shoes. This is a full dress rehearsal minus 8km."],
-        ["Peak Volume",    "Maximum long run — simulate race day",  35, 13, 14, 11,  7, "Your peak long run. The last 10km should feel like a controlled push. This effort is your single biggest confidence-builder. Recover thoroughly afterwards."],
-        ["Peak Volume",    "Dress rehearsal — start taper",         29, 10, 12,  9,  6, "Final hard week. The long run should feel more comfortable than week 14's — that's the fitness talking. After this, the hay is in the barn."],
-        ["Taper",          "Begin taper — protect freshness",       22,  8, 10,  7,  5, "Volume drops 30% but keep the intensity. Your legs might feel heavy or restless — this is normal taper madness. Trust the plan. Do not add extra miles to feel better."],
-        ["Taper",          "Sharpen, rest, visualise race day",     14,  6,  7,  5,  4, "Short, sharp, confident. Include 3–4 race-pace km on the quality day to keep neuromuscular sharpness. Spend 20 min each day visualising your perfect race execution."],
-        ["Race Week",      "Nothing new — execute your plan",        0,  4,  0,  3,  0, "Race week. No new foods, no new gear, no extra training. Shakeout run on Friday or Saturday (3–4km very easy). Go to bed early. Lay out your kit the night before. You're ready."],
-    ];
-
-    const PHASES = ["Base Building","Build Phase","Peak Dev","Peak Volume","Taper","Race Week"];
-    const PHASE_COLORS = {
-        "Base Building": "text-green-400",
-        "Build Phase":   "text-amber-400",
-        "Peak Dev":      "text-orange-400",
-        "Peak Volume":   "text-red-400",
-        "Taper":         "text-sky-400",
-        "Race Week":     "text-purple-400",
+// ── Load race config ──────────────────────────────────────────────────────
+function loadRaceConfig() {
+    return {
+        id:       localStorage.getItem('race_id')       || 'Marathon',
+        name:     localStorage.getItem('race_name')     || 'Marathon',
+        km:       parseFloat(localStorage.getItem('race_km'))       || 42.195,
+        weeks:    parseInt(localStorage.getItem('race_weeks'))      || 18,
+        peakLong: parseFloat(localStorage.getItem('race_peakLong')) || 35,
     };
+}
 
-    const DAY_TEMPLATES = [
-        { day:"MON", label:"Rest Day",        type:"Rest",      kmKey: null,    icon:"💤", color:"text-slate-400",  bg:"bg-slate-800",          border:"border-slate-700",   tip:"Full recovery. Hydrate 2–3L. Sleep 8+ hrs. Legs up if possible." },
-        { day:"TUE", label:"Easy Run",        type:"Easy",      kmKey:"easyA",  icon:"🟢", color:"text-green-400",  bg:"bg-green-500/5",        border:"border-green-500/20",tip:"Conversational pace only. If you can't speak full sentences, slow down." },
-        { day:"WED", label:"Quality Run",     type:"Quality",   kmKey:"quality",icon:"🔥", color:"text-amber-400",  bg:"bg-amber-500/5",        border:"border-amber-500/20",tip:"Tempo / marathon-pace work. Warm up 2km, cool down 2km. Listen to your body." },
-        { day:"THU", label:"Easy Run",        type:"Easy",      kmKey:"easyB",  icon:"🟢", color:"text-green-400",  bg:"bg-green-500/5",        border:"border-green-500/20",tip:"Active recovery after yesterday's quality session. Keep it genuinely easy." },
-        { day:"FRI", label:"Cross-Train",     type:"Cross",     kmKey: null,    icon:"🚴", color:"text-sky-400",    bg:"bg-sky-500/5",          border:"border-sky-500/20",  tip:"Swim, bike, yoga or strength. Keep heart rate low. Protect the long run." },
-        { day:"SAT", label:"Easy + Strides",  type:"Strides",   kmKey:"easyC",  icon:"⚡", color:"text-yellow-400", bg:"bg-yellow-500/5",       border:"border-yellow-500/20",tip:"Easy run then 4×100m strides at 5K effort. Full recovery between each." },
-        { day:"SUN", label:"Long Run",        type:"Long",      kmKey:"long",   icon:"🏃", color:"text-orange-400", bg:"bg-orange-500/10",      border:"border-orange-500/30",tip:"Start slow, finish strong. Practice your race-day gel & hydration plan." },
-    ];
+let currentWeek = 0;
+let currentUnit = 'km';
+let plan = [];
+let race = { km:42.195, weeks:18, peakLong:35, name:'Marathon' };
 
-    const PACE_REFS = [
-        { name:"Easy",     offset:+75, color:"text-green-400",  badge:"bg-green-500/15 border-green-500/30 text-green-400" },
-        { name:"Marathon", offset:0,   color:"text-orange-400", badge:"bg-orange-500/15 border-orange-500/30 text-orange-400" },
-        { name:"Tempo",    offset:-20, color:"text-amber-400",  badge:"bg-amber-500/15 border-amber-500/30 text-amber-400" },
-    ];
+// ── Dynamic plan generator ────────────────────────────────────────────────
+const PHASE_ORDER = ['Base Building','Build Phase','Peak Volume','Taper','Race Week'];
 
-    // ── State ─────────────────────────────────────────────────────────────────
-    let currentWeek = 0; // 0-indexed
-    let currentUnit = 'km';
+const PHASE_COLORS = {
+    'Base Building': { text:'text-green-400',  pill:'bg-green-500/30 ring-green-400' },
+    'Build Phase':   { text:'text-amber-400',  pill:'bg-amber-500/30 ring-amber-400' },
+    'Peak Volume':   { text:'text-orange-400', pill:'bg-orange-500/30 ring-orange-400' },
+    'Taper':         { text:'text-sky-400',    pill:'bg-sky-500/30 ring-sky-400' },
+    'Race Week':     { text:'text-purple-400', pill:'bg-purple-500/30 ring-purple-400' },
+};
 
-    // ── Init ──────────────────────────────────────────────────────────────────
-    window.onload = () => {
-        const saved = localStorage.getItem('marathonGoalHours');
-        if (saved) document.getElementById('goalHours').value = parseFloat(saved);
-        buildWeekGrid();
-        renderWeek();
+function getPhase(w, totalWeeks) {
+    if (w === totalWeeks - 1) return 'Race Week';
+    const taperStart = Math.round(totalWeeks * 0.83);
+    const peakStart  = Math.round(totalWeeks * 0.60);
+    const buildStart = Math.round(totalWeeks * 0.30);
+    if (w >= taperStart) return 'Taper';
+    if (w >= peakStart)  return 'Peak Volume';
+    if (w >= buildStart) return 'Build Phase';
+    return 'Base Building';
+}
+
+function getPhaseFocus(phase, w, isRecovery, raceKm) {
+    const short = raceKm <= 15;
+    if (isRecovery) return 'Recovery week — cut volume 20%, protect adaptation.';
+    const focuses = {
+        'Base Building': ['Establish rhythm & aerobic base', 'Build consistency', 'Progressive overload', 'Reinforce aerobic base'],
+        'Build Phase':   [short ? 'Introduce interval work' : 'Introduce marathon-pace work', 'Lift quality effort', 'Peak build load', 'Reinforce race specificity'],
+        'Peak Volume':   ['Final big training block', 'Maximum long effort — simulate race', 'Dress rehearsal'],
+        'Taper':         ['Begin taper — cut volume 30%', 'Sharpen & rest', 'Trust your training'],
+        'Race Week':     ['Nothing new — execute your plan'],
     };
+    const list = focuses[phase] || ['Train smart'];
+    return list[w % list.length] || list[0];
+}
 
-    function setUnit(unit) {
-        currentUnit = unit;
-        const a = 'text-xs font-bold px-3 py-1.5 rounded-md bg-orange-500 text-white cursor-pointer';
-        const i = 'text-xs font-bold px-3 py-1.5 rounded-md text-slate-400 hover:text-white cursor-pointer';
-        document.getElementById('unitKm').className = unit === 'km' ? a : i;
-        document.getElementById('unitMi').className = unit === 'mi' ? a : i;
-        document.getElementById('unitKm').setAttribute('aria-pressed', unit === 'km');
-        document.getElementById('unitMi').setAttribute('aria-pressed', unit === 'mi');
-        renderWeek();
+function getCoachingTip(phase, isRecovery, raceKm, weekNum, totalWeeks) {
+    if (isRecovery) return "Recovery week. Don't make up missed miles — adaptation happens during rest, not during the run. Sleep in, foam roll, eat well, and arrive at next week's training fresh.";
+    if (phase === 'Race Week') return `Race week. No new foods, no new gear, no heroic training. Optional ${Math.round(raceKm*0.08)}km shakeout on Friday at very easy pace. Lay out your kit the night before. You're ready.`;
+    if (phase === 'Taper') return "Taper week. Volume drops but keep the intensity — short, sharp sessions maintain neuromuscular sharpness. You may feel restless or flat (taper madness). Trust the plan. The fitness is already banked.";
+    if (phase === 'Peak Volume') return `Peak block. This is where the fitness is built. The long run is the cornerstone — run it relaxed, practice your race-day nutrition, and finish feeling like you could go further.`;
+    if (phase === 'Build Phase') {
+        return raceKm <= 15
+            ? "Quality session focus: structured intervals build speed and economy. Nail the easy days so you arrive at each quality session recovered and ready to perform."
+            : "The quality session matters, but easy days matter more. 80% of your mileage should be genuinely easy — this builds the aerobic engine that sustains race pace.";
     }
+    return "Keep all runs truly easy this week. You should be able to hold a full conversation. The aerobic base built now will underpin everything that comes later in the plan.";
+}
 
-    // ── Helpers ───────────────────────────────────────────────────────────────
-    function fmtPace(secPerKm) {
-        const sec = currentUnit === 'mi' ? secPerKm * 1.60934 : secPerKm;
-        const m = Math.floor(sec / 60), s = Math.round(sec % 60);
-        return `${m}:${String(s).padStart(2,'0')}`;
-    }
-    function fmtDist(km) {
-        return currentUnit === 'mi' ? `${(km * 0.621371).toFixed(1)} mi` : `${km} km`;
-    }
-    function goalSecPerKm() {
-        const h = parseFloat(document.getElementById('goalHours').value) || 4;
-        return (h * 3600) / 42.195;
-    }
+function buildPlan(totalWeeks, peakLong, raceKm) {
+    const plan = [];
+    for (let w = 0; w < totalWeeks; w++) {
+        const phase      = getPhase(w, totalWeeks);
+        const isRaceWeek = phase === 'Race Week';
+        const isTaper    = phase === 'Taper';
+        const taperStart = Math.round(totalWeeks * 0.83);
+        const isRecovery = !isRaceWeek && !isTaper && (w+1) % 4 === 0;
 
-    // ── Week grid pills ───────────────────────────────────────────────────────
-    function buildWeekGrid() {
-        const grid = document.getElementById('weekGrid');
-        grid.innerHTML = PLAN.map((w, i) => {
-            const phaseColor = {
-                "Base Building":"bg-green-500", "Build Phase":"bg-amber-500",
-                "Peak Dev":"bg-orange-500", "Peak Volume":"bg-red-500",
-                "Taper":"bg-sky-500", "Race Week":"bg-purple-500"
-            }[w[0]] || "bg-slate-500";
-            return `<button onclick="jumpToWeek(${i})" id="pill${i}"
-                class="text-[10px] font-black py-1 rounded cursor-pointer transition-all ${phaseColor}/30 hover:${phaseColor}/60 text-white border border-transparent"
-                aria-label="Week ${i+1}: ${w[0]}">${i+1}</button>`;
-        }).join('');
-    }
-
-    function jumpToWeek(i) {
-        currentWeek = i;
-        renderWeek();
-    }
-
-    // ── Main render ───────────────────────────────────────────────────────────
-    function renderWeek() {
-        const w   = PLAN[currentWeek];
-        const [phase, focus, longKm, easyA, quality, easyB, easyC, tip] = w;
-        const paceBase = goalSecPerKm();
-        const isRaceWeek = currentWeek === 17;
-
-        // Left panel: labels & stats
-        document.getElementById('weekLabel').textContent = currentWeek + 1;
-        document.getElementById('weekTitle').textContent = `Week ${currentWeek+1} — ${phase}`;
-        document.getElementById('phaseLabel').textContent = phase;
-        document.getElementById('phaseFocus').textContent = focus;
-
-        const unit = currentUnit;
-        const totalKm = longKm + easyA + easyB + easyC + quality + (isRaceWeek ? 42.195 : 0);
-        document.getElementById('statTotal').textContent  = fmtDist(parseFloat(totalKm.toFixed(1)));
-        document.getElementById('statLong').textContent   = isRaceWeek ? fmtDist(42.2) : (longKm ? fmtDist(longKm) : '—');
-        document.getElementById('statTempo').textContent  = quality ? fmtDist(quality) : '—';
-        document.getElementById('progressBar').style.width = `${((currentWeek + 1) / 18 * 100).toFixed(1)}%`;
-        document.getElementById('coachingTip').textContent = tip;
-
-        // Update week pills
-        PLAN.forEach((_, i) => {
-            const pill = document.getElementById(`pill${i}`);
-            if (!pill) return;
-            pill.classList.toggle('ring-2', i === currentWeek);
-            pill.classList.toggle('ring-orange-400', i === currentWeek);
-            pill.classList.toggle('scale-110', i === currentWeek);
-        });
-
-        // Nav buttons
-        document.getElementById('btnPrev').disabled = currentWeek === 0;
-        document.getElementById('btnNext').disabled = currentWeek === 17;
-
-        // Pace reference
-        document.getElementById('paceRef').innerHTML = PACE_REFS.map(p => `
-            <div class="flex items-center justify-between">
-                <span class="text-xs font-bold ${p.color}">${p.name}</span>
-                <span class="text-xs font-mono font-bold px-2 py-0.5 rounded-md border ${p.badge}">${fmtPace(paceBase + p.offset)} /${unit}</span>
-            </div>`).join('');
-
-        // Day cards
-        const kmMap = { long: longKm, easyA, quality, easyB, easyC };
-        const grid = document.getElementById('dayGrid');
-        grid.className = 'grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 animate-in';
-        grid.innerHTML = DAY_TEMPLATES.map((d, di) => {
-            let km     = d.kmKey ? (kmMap[d.kmKey] || 0) : 0;
-            let label  = d.label;
-            let tip2   = d.tip;
-            let icon   = d.icon;
-
-            // Race week overrides
-            if (isRaceWeek) {
-                if (d.type === 'Quality') return ''; // no tempo in race week
-                if (di === 6) { km = 42.2; label = '🏁 Race Day!'; icon = '🏅'; tip2 = "Today is the day. Trust your training. Execute your plan. Nothing new. Enjoy every kilometre."; }
-                if (d.type === 'Cross')  { label = 'Rest / Shakeout'; tip2 = 'Optional 3km shakeout at very easy pace. Stay off your feet otherwise.'; }
+        let longRun = 0;
+        if (!isRaceWeek) {
+            if (isTaper) {
+                const taperIdx = w - taperStart;
+                const pcts = [0.65, 0.50, 0.35, 0.25, 0.20];
+                longRun = Math.round(peakLong * (pcts[taperIdx] ?? 0.20));
+            } else {
+                const peakEnd = Math.round(totalWeeks * 0.83);
+                const prog = Math.min(w / Math.max(peakEnd - 1, 1), 1);
+                longRun = Math.round(peakLong * (0.35 + prog * 0.65));
+                if (isRecovery) longRun = Math.round(longRun * 0.72);
             }
+            longRun = Math.max(longRun, Math.max(3, Math.round(raceKm * 0.22)));
+        }
 
-            // Taper/recovery: hide quality if 0
-            if (d.type === 'Quality' && km === 0) return '';
+        const hasQuality = phase !== 'Base Building' && !isRaceWeek;
+        const factor = isRecovery ? 0.75 : 1;
+        const easyA  = !isRaceWeek ? Math.max(3, Math.round(longRun * 0.42 * factor)) : 4;
+        const quality = hasQuality  ? Math.max(3, Math.round(longRun * 0.33 * factor)) : 0;
+        const easyB  = !isRaceWeek ? Math.max(2, Math.round(longRun * 0.28 * factor)) : 3;
+        const easyC  = !isRaceWeek && longRun > 5 ? Math.max(2, Math.round(longRun * 0.18 * factor)) : 0;
 
-            const distBadge = km > 0
-                ? `<span class="text-lg font-black text-white">${fmtDist(km)}</span>`
-                : `<span class="text-sm font-black text-slate-500">—</span>`;
+        plan.push({
+            phase, isRecovery, isRaceWeek,
+            longRun, easyA, quality, easyB, easyC,
+            focus: getPhaseFocus(phase, w, isRecovery, raceKm),
+            tip:   getCoachingTip(phase, isRecovery, raceKm, w, totalWeeks),
+        });
+    }
+    return plan;
+}
 
-            // Effort badge
-            const effortMap = {
-                Rest:    { txt:'Rest',       cls:'bg-slate-700 text-slate-300' },
-                Easy:    { txt:'Easy Z2',    cls:'bg-green-500/20 text-green-400' },
-                Quality: { txt:'Quality Z4', cls:'bg-amber-500/20 text-amber-400' },
-                Cross:   { txt:'Cross',      cls:'bg-sky-500/20 text-sky-400' },
-                Strides: { txt:'Strides',    cls:'bg-yellow-500/20 text-yellow-400' },
-                Long:    { txt:'Long Z2-3',  cls:'bg-orange-500/20 text-orange-400' },
-            };
-            const effort = effortMap[d.type] || effortMap.Rest;
+// ── Day templates ─────────────────────────────────────────────────────────
+const DAY_TEMPLATES = [
+    { day:'MON', label:'Rest Day',       type:'Rest',    kmKey:null,     icon:'💤', color:'text-slate-400',  bg:'bg-slate-800/50',      border:'border-slate-700',    effort:'Rest',       effortCls:'bg-slate-700 text-slate-300' },
+    { day:'TUE', label:'Easy Run',       type:'Easy',    kmKey:'easyA',  icon:'🟢', color:'text-green-400',  bg:'bg-green-500/5',       border:'border-green-500/20', effort:'Easy Z2',    effortCls:'bg-green-500/20 text-green-400' },
+    { day:'WED', label:'Quality Run',    type:'Quality', kmKey:'quality',icon:'🔥', color:'text-amber-400',  bg:'bg-amber-500/5',       border:'border-amber-500/20', effort:'Quality Z4', effortCls:'bg-amber-500/20 text-amber-400' },
+    { day:'THU', label:'Easy Run',       type:'Easy',    kmKey:'easyB',  icon:'🟢', color:'text-green-400',  bg:'bg-green-500/5',       border:'border-green-500/20', effort:'Easy Z2',    effortCls:'bg-green-500/20 text-green-400' },
+    { day:'FRI', label:'Cross-Train',    type:'Cross',   kmKey:null,     icon:'🚴', color:'text-sky-400',    bg:'bg-sky-500/5',         border:'border-sky-500/20',   effort:'Cross',      effortCls:'bg-sky-500/20 text-sky-400' },
+    { day:'SAT', label:'Easy + Strides', type:'Strides', kmKey:'easyC',  icon:'⚡', color:'text-yellow-400', bg:'bg-yellow-500/5',      border:'border-yellow-500/20',effort:'Strides',    effortCls:'bg-yellow-500/20 text-yellow-400' },
+    { day:'SUN', label:'Long Run',       type:'Long',    kmKey:'longRun',icon:'🏃', color:'text-orange-400', bg:'bg-orange-500/10',     border:'border-orange-500/30',effort:'Long Z2-3',  effortCls:'bg-orange-500/20 text-orange-400' },
+];
 
-            // Pace hint for running days
-            let paceHint = '';
-            if (d.type === 'Easy' || d.type === 'Strides') paceHint = `<p class="text-[10px] text-slate-500 mt-0.5">@ ${fmtPace(paceBase + 75)} /${unit}</p>`;
-            if (d.type === 'Quality') paceHint = `<p class="text-[10px] text-slate-500 mt-0.5">@ ${fmtPace(paceBase - 20)} /${unit}</p>`;
-            if (d.type === 'Long')    paceHint = `<p class="text-[10px] text-slate-500 mt-0.5">@ ${fmtPace(paceBase + 45)} /${unit}</p>`;
+const DAY_TIPS = {
+    Rest:    'Full recovery. Hydrate 2–3L. Sleep 8+ hrs. Legs up if possible.',
+    Easy:    'Conversational pace only. You should be able to speak in full sentences.',
+    Quality: 'Tempo / interval work. Warm up 2km, cool down 2km. Listen to your body.',
+    Cross:   'Swim, bike, yoga or strength. Keep heart rate low. Protect the long run.',
+    Strides: 'Easy run then 4×100m strides at near-sprint effort. Full recovery between each.',
+    Long:    'Start slow, finish strong. Practice your race-day gel and hydration plan.',
+};
 
-            return `<div class="day-card ${d.bg} border ${d.border} rounded-2xl p-4 flex flex-col gap-2">
-                <div class="flex justify-between items-start">
-                    <div>
-                        <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest">${d.day}</p>
-                        <p class="text-xs font-bold ${d.color} mt-0.5">${icon} ${label}</p>
-                    </div>
-                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${effort.cls}">${effort.txt}</span>
-                </div>
+// ── Helpers ───────────────────────────────────────────────────────────────
+function fmtPace(secPerKm) {
+    const s = currentUnit==='mi' ? secPerKm*1.60934 : secPerKm;
+    const m = Math.floor(s/60), sec = Math.round(s%60);
+    return `${m}:${String(sec).padStart(2,'0')}`;
+}
+function fmtDist(km) {
+    return currentUnit==='mi' ? `${(km*0.621371).toFixed(1)} mi` : `${km} km`;
+}
+function goalSecPerKm() {
+    const h = parseFloat(document.getElementById('goalHours').value) || 4;
+    return (h*3600) / race.km;
+}
+
+// ── Week grid ─────────────────────────────────────────────────────────────
+function buildWeekGrid() {
+    const totalWeeks = plan.length;
+    document.getElementById('totalWeeksLabel').textContent = totalWeeks;
+    const grid = document.getElementById('weekGrid');
+    grid.innerHTML = plan.map((w,i) => {
+        const pc = PHASE_COLORS[w.phase] || PHASE_COLORS['Base Building'];
+        return `<button onclick="jumpToWeek(${i})" id="pill${i}"
+            class="text-[10px] font-black w-8 h-8 rounded cursor-pointer transition-all ${pc.pill.split(' ')[0]} text-white border border-transparent"
+            aria-label="Week ${i+1}: ${w.phase}">${i+1}</button>`;
+    }).join('');
+}
+
+function jumpToWeek(i) { currentWeek = i; renderWeek(); }
+
+// ── Main render ───────────────────────────────────────────────────────────
+function renderWeek() {
+    race = loadRaceConfig();
+    const h = parseFloat(document.getElementById('goalHours').value) || 4;
+    const totalWeeks = race.weeks;
+
+    // Regenerate plan if race changed
+    if (plan.length !== totalWeeks) {
+        plan = buildPlan(totalWeeks, race.peakLong, race.km);
+        if (currentWeek >= totalWeeks) currentWeek = 0;
+        buildWeekGrid();
+    }
+
+    const w = plan[currentWeek];
+    const paceBase = (h*3600) / race.km;
+    const unit = currentUnit;
+
+    // Left panel
+    document.getElementById('raceBadge').textContent = race.name;
+    document.getElementById('weekLabel').textContent = currentWeek + 1;
+    document.getElementById('weekTitle').textContent = `Week ${currentWeek+1} — ${w.phase}`;
+    document.getElementById('phaseLabel').textContent = w.phase;
+    document.getElementById('phaseFocus').textContent = w.focus;
+
+    const totalKm = (w.longRun||0)+(w.easyA||0)+(w.easyB||0)+(w.easyC||0)+(w.quality||0)+(w.isRaceWeek?race.km:0);
+    document.getElementById('statTotal').textContent = fmtDist(parseFloat(totalKm.toFixed(1)));
+    document.getElementById('statLong').textContent  = w.isRaceWeek ? fmtDist(race.km) : (w.longRun ? fmtDist(w.longRun) : '—');
+    document.getElementById('statTempo').textContent = w.quality ? fmtDist(w.quality) : '—';
+    document.getElementById('progressBar').style.width = `${((currentWeek+1)/totalWeeks*100).toFixed(1)}%`;
+    document.getElementById('coachingTip').textContent = w.tip;
+
+    // Pace reference
+    const paceData = [
+        { name:'Easy',     off:+75, color:'text-green-400',  badge:'bg-green-500/15 border-green-500/30 text-green-400' },
+        { name:'Race Pace',off:0,   color:'text-orange-400', badge:'bg-orange-500/15 border-orange-500/30 text-orange-400' },
+        { name:'Tempo',    off:-20, color:'text-amber-400',  badge:'bg-amber-500/15 border-amber-500/30 text-amber-400' },
+    ];
+    document.getElementById('paceRef').innerHTML = paceData.map(p=>`
+        <div class="flex items-center justify-between">
+            <span class="text-xs font-bold ${p.color}">${p.name}</span>
+            <span class="text-xs font-mono font-bold px-2 py-0.5 rounded-md border ${p.badge}">${fmtPace(paceBase+p.off)} /${unit}</span>
+        </div>`).join('');
+
+    // Update week pills
+    plan.forEach((_,i) => {
+        const pill = document.getElementById(`pill${i}`);
+        if (!pill) return;
+        const pc = PHASE_COLORS[plan[i].phase] || PHASE_COLORS['Base Building'];
+        pill.className = `text-[10px] font-black w-8 h-8 rounded cursor-pointer transition-all ${pc.pill.split(' ')[0]} text-white border ${i===currentWeek ? 'ring-2 '+pc.pill.split(' ')[1]+' scale-110 border-transparent' : 'border-transparent'}`;
+    });
+
+    document.getElementById('btnPrev').disabled = currentWeek === 0;
+    document.getElementById('btnNext').disabled = currentWeek === totalWeeks-1;
+
+    // Day cards
+    const dayGrid = document.getElementById('dayGrid');
+    dayGrid.className = 'grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 animate-in';
+    dayGrid.innerHTML = DAY_TEMPLATES.map(d => {
+        let km    = d.kmKey ? (w[d.kmKey] || 0) : 0;
+        let label = d.label;
+        let tip   = DAY_TIPS[d.type] || '';
+
+        // Race week overrides
+        if (w.isRaceWeek) {
+            if (d.type === 'Quality') return '';
+            if (d.type === 'Long')   { km = race.km; label = '🏁 Race Day!'; tip = 'Today is the day. Trust your training. Nothing new. Execute your plan and enjoy every step.'; }
+            if (d.type === 'Cross')  { label = 'Rest / Shakeout'; tip = `Optional ${Math.round(race.km*0.08)}km easy shakeout. Stay off your feet otherwise.`; }
+            if (d.type === 'Strides'){ km = 0; label = 'Easy Walk'; tip = 'Light 20-min walk to stay loose. No running today.'; }
+        }
+
+        // Skip quality day if no quality scheduled
+        if (d.type === 'Quality' && km === 0) return '';
+        // Skip strides on recovery weeks
+        if (d.type === 'Strides' && w.isRecovery && km === 0) return '';
+
+        const distBadge = km > 0
+            ? `<span class="text-lg font-black text-white">${fmtDist(km)}</span>`
+            : `<span class="text-sm font-black text-slate-500">—</span>`;
+
+        let paceHint = '';
+        if (d.type==='Easy'||d.type==='Strides') paceHint=`<p class="text-[10px] text-slate-500 mt-0.5">@ ${fmtPace(paceBase+75)} /${unit}</p>`;
+        if (d.type==='Quality') paceHint=`<p class="text-[10px] text-slate-500 mt-0.5">@ ${fmtPace(paceBase-20)} /${unit} tempo</p>`;
+        if (d.type==='Long')    paceHint=`<p class="text-[10px] text-slate-500 mt-0.5">@ ${fmtPace(paceBase+45)} /${unit}</p>`;
+
+        return `<div class="day-card ${d.bg} border ${d.border} rounded-2xl p-4 flex flex-col gap-2">
+            <div class="flex justify-between items-start">
                 <div>
-                    ${distBadge}
-                    ${paceHint}
+                    <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest">${d.day}</p>
+                    <p class="text-xs font-bold ${d.color} mt-0.5">${d.icon} ${label}</p>
                 </div>
-                <p class="text-[11px] text-slate-400 leading-relaxed border-t border-slate-700/50 pt-2 mt-auto">${tip2}</p>
-            </div>`;
-        }).join('');
-    }
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${d.effortCls}">${d.effort}</span>
+            </div>
+            <div>${distBadge}${paceHint}</div>
+            <p class="text-[11px] text-slate-400 leading-relaxed border-t border-slate-700/50 pt-2 mt-auto">${tip}</p>
+        </div>`;
+    }).join('');
+}
 
-    function navigate(dir) {
-        const next = currentWeek + dir;
-        if (next < 0 || next > 17) return;
-        currentWeek = next;
-        renderWeek();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+function navigate(dir) {
+    const next = currentWeek + dir;
+    if (next < 0 || next >= plan.length) return;
+    currentWeek = next;
+    renderWeek();
+    window.scrollTo({ top:0, behavior:'smooth' });
+}
 
-    function printPlan() { window.print(); }
+function setUnit(unit) {
+    currentUnit = unit;
+    const a = 'text-xs font-bold px-3 py-1.5 rounded-md bg-orange-500 text-white cursor-pointer';
+    const i = 'text-xs font-bold px-3 py-1.5 rounded-md text-slate-400 hover:text-white cursor-pointer';
+    document.getElementById('unitKm').className = unit==='km'?a:i;
+    document.getElementById('unitMi').className = unit==='mi'?a:i;
+    document.getElementById('unitKm').setAttribute('aria-pressed', unit==='km');
+    document.getElementById('unitMi').setAttribute('aria-pressed', unit==='mi');
+    renderWeek();
+}
+
+function printPlan() { window.print(); }
+
+window.onload = () => {
+    race = loadRaceConfig();
+    const saved = localStorage.getItem('marathonGoalHours');
+    if (saved) document.getElementById('goalHours').value = parseFloat(saved);
+    plan = buildPlan(race.weeks, race.peakLong, race.km);
+    buildWeekGrid();
+    renderWeek();
+};
 </script>
 </body>
 </html>

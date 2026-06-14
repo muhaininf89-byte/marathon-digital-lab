@@ -11,32 +11,28 @@
         .tier-card { cursor: pointer; transition: all 0.2s; border: 2px solid transparent; }
         .tier-card:hover { transform: translateY(-2px); }
         .tier-card.selected { border-color: #f97316; background: rgba(249,115,22,0.12); }
-        .pace-row:hover { background: rgba(51,65,85,0.5); }
+        .preset-btn { transition: all 0.15s; }
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: #0f172a; }
         ::-webkit-scrollbar-thumb { background: #334155; border-radius: 99px; }
-        @media print { .no-print { display:none!important; } }
     </style>
 </head>
 <body class="bg-slate-900 font-sans text-slate-100 min-h-screen">
 
-<!-- Header -->
 <header class="header-bg text-white py-5 px-6 shadow-xl">
     <div class="max-w-6xl mx-auto">
-        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
-            <div class="flex items-center gap-3">
-                <div class="energy-accent p-2 rounded-lg shrink-0">
-                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-                        <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/>
-                    </svg>
-                </div>
-                <div>
-                    <h1 class="text-xl font-extrabold uppercase tracking-tight">Marathon Digital Lab</h1>
-                    <p class="text-slate-400 text-xs uppercase tracking-widest mt-0.5">Goal Setting &amp; Training Paces</p>
-                </div>
+        <div class="flex items-center gap-3">
+            <div class="energy-accent p-2 rounded-lg shrink-0">
+                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/>
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-xl font-extrabold uppercase tracking-tight">Race Training Lab</h1>
+                <p class="text-slate-400 text-xs uppercase tracking-widest mt-0.5">Goal Setting &amp; Training Paces</p>
             </div>
         </div>
-        <nav class="flex gap-6 mt-4 border-b border-slate-800 no-print" aria-label="Activities">
+        <nav class="flex gap-6 mt-4 border-b border-slate-800" aria-label="Activities">
             <button class="text-xs font-bold uppercase tracking-wider pb-3 cursor-pointer text-orange-400 border-b-2 border-orange-500 bg-transparent" aria-current="page">Activity 1: Goal Setting</button>
             <button onclick="window.location.href='gemini-code-1781405582084.html'" class="text-xs font-bold uppercase tracking-wider pb-3 cursor-pointer text-slate-400 hover:text-white border-b-2 border-transparent hover:border-slate-500 transition-colors bg-transparent">Activity 2: Race Day Sim</button>
             <button onclick="window.location.href='activity-3.html'" class="text-xs font-bold uppercase tracking-wider pb-3 cursor-pointer text-slate-400 hover:text-white border-b-2 border-transparent hover:border-slate-500 transition-colors bg-transparent">Activity 3: Weekly Planner</button>
@@ -46,49 +42,87 @@
 
 <main class="max-w-6xl mx-auto p-4 md:p-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
 
-    <!-- LEFT: Runner Profile -->
-    <section class="lg:col-span-1 bg-slate-800 p-6 rounded-2xl shadow-2xl border border-slate-700 flex flex-col gap-5" aria-labelledby="profile-heading">
-        <h2 id="profile-heading" class="text-sm font-black tracking-tight text-orange-400 uppercase border-b border-slate-700 pb-3">🏃 Runner Profile</h2>
+    <!-- LEFT: Settings -->
+    <section class="lg:col-span-1 bg-slate-800 p-6 rounded-2xl shadow-2xl border border-slate-700 flex flex-col gap-5">
 
+        <!-- 1. Race Distance -->
         <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Experience Level</label>
-            <div class="flex gap-1.5" role="group" aria-label="Experience level">
-                <button onclick="setExp('beginner')"   id="expBeginner"     class="flex-1 text-xs font-bold py-2 px-2 rounded-lg border border-slate-600 text-slate-400 hover:text-white transition-all cursor-pointer">Beginner</button>
-                <button onclick="setExp('intermediate')" id="expIntermediate" class="flex-1 text-xs font-bold py-2 px-2 rounded-lg border border-orange-500 bg-orange-500/15 text-orange-400 transition-all cursor-pointer">Intermediate</button>
-                <button onclick="setExp('advanced')"   id="expAdvanced"     class="flex-1 text-xs font-bold py-2 px-2 rounded-lg border border-slate-600 text-slate-400 hover:text-white transition-all cursor-pointer">Advanced</button>
+            <h2 class="text-sm font-black tracking-tight text-orange-400 uppercase border-b border-slate-700 pb-3 mb-4">🏁 Select Your Race Distance</h2>
+            <div class="grid grid-cols-4 gap-1.5 mb-3" id="presetGrid">
+                <!-- Built by JS -->
             </div>
-            <p class="text-xs text-slate-400 mt-1.5" id="expHint">1–2 years running, completed a 5K or 10K.</p>
-        </div>
-
-        <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2" for="ageInput">Age</label>
-            <input type="number" id="ageInput" min="16" max="80" value="30" oninput="recalculate()"
-                   class="w-full px-4 py-3 bg-slate-900 border-2 border-slate-700 text-orange-400 font-bold text-xl rounded-xl focus:outline-none focus:border-orange-500 transition-colors">
-            <p class="text-xs text-slate-400 mt-1.5">Used to adjust realistic target ranges.</p>
-        </div>
-
-        <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2" for="halfTime">Best Half Marathon Time (HH:MM)</label>
-            <input type="text" id="halfTime" placeholder="e.g. 1:55" oninput="recalculate()"
-                   class="w-full px-4 py-3 bg-slate-900 border-2 border-slate-700 text-orange-400 font-bold text-xl rounded-xl focus:outline-none focus:border-orange-500 transition-colors font-mono"
-                   aria-describedby="halfHint">
-            <p id="halfHint" class="text-xs text-slate-400 mt-1.5">Leave blank to use experience-based estimate.</p>
-        </div>
-
-        <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Training Days Available / Week</label>
-            <div class="flex gap-1" role="group" aria-label="Training days per week">
-                <button onclick="setDays(3)" id="days3" class="flex-1 text-xs font-bold py-2 rounded-lg border border-slate-600 text-slate-400 hover:text-white transition-all cursor-pointer">3</button>
-                <button onclick="setDays(4)" id="days4" class="flex-1 text-xs font-bold py-2 rounded-lg border border-orange-500 bg-orange-500/15 text-orange-400 transition-all cursor-pointer">4</button>
-                <button onclick="setDays(5)" id="days5" class="flex-1 text-xs font-bold py-2 rounded-lg border border-slate-600 text-slate-400 hover:text-white transition-all cursor-pointer">5</button>
-                <button onclick="setDays(6)" id="days6" class="flex-1 text-xs font-bold py-2 rounded-lg border border-slate-600 text-slate-400 hover:text-white transition-all cursor-pointer">6</button>
+            <!-- Custom distance row -->
+            <div id="customRow" class="hidden flex flex-col gap-2 mt-2 p-3 bg-slate-900 rounded-xl border border-slate-700">
+                <div class="grid grid-cols-3 gap-2">
+                    <div>
+                        <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Distance (km)</label>
+                        <input type="number" id="customKm" min="1" max="200" value="42.195" oninput="onCustomChange()"
+                               class="w-full px-2 py-1.5 bg-slate-800 border border-slate-600 text-orange-400 font-bold text-sm rounded-lg focus:outline-none focus:border-orange-500">
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Weeks</label>
+                        <input type="number" id="customWeeks" min="4" max="36" value="18" oninput="onCustomChange()"
+                               class="w-full px-2 py-1.5 bg-slate-800 border border-slate-600 text-orange-400 font-bold text-sm rounded-lg focus:outline-none focus:border-orange-500">
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Peak Long (km)</label>
+                        <input type="number" id="customPeak" min="3" max="100" value="35" oninput="onCustomChange()"
+                               class="w-full px-2 py-1.5 bg-slate-800 border border-slate-600 text-orange-400 font-bold text-sm rounded-lg focus:outline-none focus:border-orange-500">
+                    </div>
+                </div>
             </div>
-            <p class="text-xs text-slate-400 mt-1.5" id="daysHint">4 days/week is the sweet spot for most runners.</p>
         </div>
 
-        <!-- Save & continue -->
+        <!-- 2. Runner Profile -->
+        <div class="border-t border-slate-700 pt-4">
+            <h3 class="text-xs font-black text-slate-300 uppercase tracking-wider mb-3">🏃 Runner Profile</h3>
+            <div class="flex flex-col gap-3">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Experience Level</label>
+                    <div class="flex gap-1.5" role="group">
+                        <button onclick="setExp('beginner')"     id="expBeginner"     class="flex-1 text-xs font-bold py-2 rounded-lg border border-slate-600 text-slate-400 hover:text-white transition-all cursor-pointer bg-transparent">Beginner</button>
+                        <button onclick="setExp('intermediate')" id="expIntermediate" class="flex-1 text-xs font-bold py-2 rounded-lg border border-orange-500 bg-orange-500/15 text-orange-400 transition-all cursor-pointer">Intermediate</button>
+                        <button onclick="setExp('advanced')"     id="expAdvanced"     class="flex-1 text-xs font-bold py-2 rounded-lg border border-slate-600 text-slate-400 hover:text-white transition-all cursor-pointer bg-transparent">Advanced</button>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5" for="ageInput">Age</label>
+                    <input type="number" id="ageInput" min="16" max="80" value="30" oninput="recalculate()"
+                           class="w-full px-3 py-2.5 bg-slate-900 border-2 border-slate-700 text-orange-400 font-bold text-lg rounded-xl focus:outline-none focus:border-orange-500 transition-colors">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Recent Race Reference (optional)</label>
+                    <div class="flex gap-1.5">
+                        <input type="text" id="refTime" placeholder="H:MM or MM:SS" oninput="recalculate()"
+                               class="flex-1 px-3 py-2.5 bg-slate-900 border-2 border-slate-700 text-orange-400 font-bold rounded-xl focus:outline-none focus:border-orange-500 transition-colors font-mono text-sm">
+                        <select id="refDist" onchange="recalculate()"
+                                class="px-2 py-2.5 bg-slate-900 border-2 border-slate-700 text-slate-300 font-bold rounded-xl focus:outline-none focus:border-orange-500 text-xs cursor-pointer">
+                            <option value="5">5K</option>
+                            <option value="10">10K</option>
+                            <option value="15">15K</option>
+                            <option value="21.0975" selected>Half</option>
+                            <option value="30">30K</option>
+                            <option value="42.195">Full</option>
+                            <option value="50">50K</option>
+                            <option value="100">100K</option>
+                        </select>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1">Used to predict your target finish time via Riegel formula.</p>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Training Days / Week</label>
+                    <div class="flex gap-1" role="group">
+                        <button onclick="setDays(3)" id="days3" class="flex-1 text-xs font-bold py-2 rounded-lg border border-slate-600 text-slate-400 hover:text-white transition-all cursor-pointer bg-transparent">3</button>
+                        <button onclick="setDays(4)" id="days4" class="flex-1 text-xs font-bold py-2 rounded-lg border border-orange-500 bg-orange-500/15 text-orange-400 transition-all cursor-pointer">4</button>
+                        <button onclick="setDays(5)" id="days5" class="flex-1 text-xs font-bold py-2 rounded-lg border border-slate-600 text-slate-400 hover:text-white transition-all cursor-pointer bg-transparent">5</button>
+                        <button onclick="setDays(6)" id="days6" class="flex-1 text-xs font-bold py-2 rounded-lg border border-slate-600 text-slate-400 hover:text-white transition-all cursor-pointer bg-transparent">6</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <button onclick="saveAndContinue()"
-                class="w-full cursor-pointer energy-accent text-slate-950 font-black uppercase text-sm py-3 px-4 rounded-xl hover:opacity-90 active:scale-[0.98] transition-all shadow-lg shadow-orange-600/20 tracking-wider mt-2">
+                class="w-full cursor-pointer energy-accent text-slate-950 font-black uppercase text-sm py-3 rounded-xl hover:opacity-90 active:scale-[0.98] transition-all shadow-lg shadow-orange-600/20 tracking-wider mt-1">
             Lock Goal &amp; View Race Sim →
         </button>
     </section>
@@ -96,58 +130,32 @@
     <!-- RIGHT: Outputs -->
     <section class="lg:col-span-2 flex flex-col gap-6" aria-live="polite" aria-atomic="false">
 
-        <!-- Predicted time + goal selector -->
+        <!-- Predicted + Goal cards -->
         <div class="bg-slate-800 border border-slate-700 rounded-2xl p-5">
-            <h2 class="text-sm font-black uppercase tracking-tight text-white mb-4">🎯 Your Marathon Goal</h2>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+            <div class="flex items-center gap-3 mb-4">
+                <h2 class="text-sm font-black uppercase tracking-tight text-white">🎯 Your Goal</h2>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-orange-500/20 text-orange-400 border border-orange-500/30" id="raceBadge">Marathon</span>
+            </div>
+            <div class="grid grid-cols-2 gap-4 mb-5">
                 <div class="bg-slate-900 rounded-xl p-4 border border-slate-700 text-center">
                     <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Predicted Finish</p>
                     <p class="text-4xl font-black text-orange-400" id="predictedTime">4:10</p>
-                    <p class="text-xs text-slate-500 mt-1">Based on your profile &amp; half time</p>
+                    <p class="text-xs text-slate-500 mt-1">Based on your profile</p>
                 </div>
-                <div class="bg-slate-900 rounded-xl p-4 border border-orange-500/40 text-center" id="selectedGoalCard">
+                <div class="bg-slate-900 rounded-xl p-4 border border-orange-500/40 text-center">
                     <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Your Goal</p>
                     <p class="text-4xl font-black text-white" id="selectedGoalDisplay">4:00</p>
                     <p class="text-xs text-slate-500 mt-1" id="selectedGoalLabel">Select a tier below</p>
                 </div>
             </div>
-
-            <!-- Goal tier cards -->
-            <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Select Your Goal Tier</p>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="tierGrid">
-                <div class="tier-card bg-slate-900 rounded-xl p-3 text-center border-slate-700 border" onclick="selectTier(this, 5.5, 'Finisher', '🏅')" data-hours="5.5">
-                    <div class="text-2xl mb-1">🏅</div>
-                    <div class="text-xs font-black text-slate-300 uppercase tracking-wide">Finisher</div>
-                    <div class="text-sm font-bold text-slate-400 mt-1">&lt; 5:30</div>
-                    <div class="text-[10px] text-slate-500 mt-1">Cross the finish line strong</div>
-                </div>
-                <div class="tier-card bg-slate-900 rounded-xl p-3 text-center border-slate-700 border" onclick="selectTier(this, 4.5, 'Comfortable', '🥈')" data-hours="4.5">
-                    <div class="text-2xl mb-1">🥈</div>
-                    <div class="text-xs font-black text-slate-300 uppercase tracking-wide">Comfortable</div>
-                    <div class="text-sm font-bold text-slate-400 mt-1">4:30 – 5:00</div>
-                    <div class="text-[10px] text-slate-500 mt-1">Solid, consistent effort</div>
-                </div>
-                <div class="tier-card bg-slate-900 rounded-xl p-3 text-center border-slate-700 border" onclick="selectTier(this, 4.0, 'Competitive', '🥇')" data-hours="4.0">
-                    <div class="text-2xl mb-1">🥇</div>
-                    <div class="text-xs font-black text-orange-400 uppercase tracking-wide">Competitive</div>
-                    <div class="text-sm font-bold text-orange-400 mt-1">Sub 4:00</div>
-                    <div class="text-[10px] text-slate-500 mt-1">The iconic benchmark</div>
-                </div>
-                <div class="tier-card bg-slate-900 rounded-xl p-3 text-center border-slate-700 border" onclick="selectTier(this, 3.5, 'Ambitious', '🔥')" data-hours="3.5">
-                    <div class="text-2xl mb-1">🔥</div>
-                    <div class="text-xs font-black text-red-400 uppercase tracking-wide">Ambitious</div>
-                    <div class="text-sm font-bold text-red-400 mt-1">Sub 3:30</div>
-                    <div class="text-[10px] text-slate-500 mt-1">Top 15% of runners</div>
-                </div>
-            </div>
+            <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Select Goal Tier</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="tierGrid"></div>
         </div>
 
         <!-- Training paces -->
         <div class="bg-slate-800 border border-slate-700 rounded-2xl p-5">
-            <h2 class="text-sm font-black uppercase tracking-tight text-white mb-1">📐 Your Personalised Training Paces</h2>
-            <p class="text-xs text-slate-400 mb-4">All paces derived from your goal marathon time. Do not train faster than these — the science is in the easy miles.</p>
-
+            <h2 class="text-sm font-black uppercase tracking-tight text-white mb-1">📐 Your Training Paces</h2>
+            <p class="text-xs text-slate-400 mb-4">Derived from your goal finish time. 80% of your runs should be at Easy or Long Run pace.</p>
             <div class="bg-slate-900 rounded-xl border border-slate-700 overflow-hidden">
                 <table class="w-full text-left border-collapse" aria-label="Training paces by zone">
                     <thead>
@@ -159,205 +167,288 @@
                             <th class="p-3 font-black hidden sm:table-cell">Feel</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-800 text-xs" id="paceTable">
-                        <!-- Populated by JS -->
-                    </tbody>
+                    <tbody class="divide-y divide-slate-800 text-xs" id="paceTable"></tbody>
                 </table>
-            </div>
-
-            <div class="mt-3 text-xs text-slate-300 leading-relaxed py-3 px-4 rounded-r-xl bg-sky-500/5" style="border-left:3px solid #0ea5e9;">
-                <strong class="text-sky-400 uppercase tracking-wide block mb-1">💡 The 80/20 Rule:</strong>
-                80% of your weekly mileage should be at Easy or Long Run pace. Only 20% should be at Tempo or faster. Most runners train too hard on easy days and not hard enough on hard days.
             </div>
         </div>
 
         <!-- Readiness checklist -->
         <div class="bg-slate-800 border border-slate-700 rounded-2xl p-5">
-            <h2 class="text-sm font-black uppercase tracking-tight text-white mb-4">✅ Pre-Training Readiness Checklist</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="checklist">
-                <!-- Populated by JS -->
-            </div>
+            <h2 class="text-sm font-black uppercase tracking-tight text-white mb-4">✅ Pre-Training Readiness</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="checklist"></div>
             <div class="mt-4 bg-slate-900 rounded-xl p-4 border border-slate-700 flex justify-between items-center">
                 <div>
-                    <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Readiness Score</p>
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Readiness</p>
                     <p class="text-2xl font-black text-orange-400" id="readinessScore">0 / 8</p>
                 </div>
-                <div class="text-right">
-                    <p class="text-xs text-slate-400 mb-1" id="readinessMsg">Check off each item to proceed.</p>
-                    <button onclick="saveAndContinue()" class="energy-accent text-slate-950 font-black text-xs py-2 px-5 rounded-lg cursor-pointer hover:opacity-90 transition-opacity">
-                        Start Training Plan →
-                    </button>
-                </div>
+                <button onclick="saveAndContinue()" class="energy-accent text-slate-950 font-black text-xs py-2 px-5 rounded-lg cursor-pointer hover:opacity-90">
+                    Start Training Plan →
+                </button>
             </div>
         </div>
-
     </section>
 </main>
 
 <script>
-    let experience = 'intermediate';
-    let trainingDays = 4;
-    let selectedGoalHours = 4.0;
+// ── Shared Config ─────────────────────────────────────────────────────────
+const PRESETS = [
+    { id:'5K',       name:'5K',            km:5,        weeks:8,  peakLong:10  },
+    { id:'10K',      name:'10K',           km:10,       weeks:10, peakLong:16  },
+    { id:'15K',      name:'15K',           km:15,       weeks:12, peakLong:20  },
+    { id:'HM',       name:'Half',          km:21.0975,  weeks:12, peakLong:24  },
+    { id:'30K',      name:'30K',           km:30,       weeks:14, peakLong:28  },
+    { id:'Marathon', name:'Marathon',      km:42.195,   weeks:18, peakLong:35  },
+    { id:'50K',      name:'50K',           km:50,       weeks:20, peakLong:45  },
+    { id:'100K',     name:'100K',          km:100,      weeks:24, peakLong:60  },
+    { id:'Custom',   name:'Custom',        km:null,     weeks:null,peakLong:null},
+];
 
-    const EXP_HINTS = {
-        beginner:     'New to running or &lt; 1 year. First race.',
-        intermediate: '1–3 years running, completed a 5K or 10K.',
-        advanced:     '3+ years, multiple races, consistent weekly base.'
+function saveRaceConfig(p) {
+    ['id','name','km','weeks','peakLong'].forEach(k => localStorage.setItem('race_'+k, p[k]));
+}
+function loadRaceConfig() {
+    return {
+        id:      localStorage.getItem('race_id')      || 'Marathon',
+        name:    localStorage.getItem('race_name')    || 'Marathon',
+        km:      parseFloat(localStorage.getItem('race_km'))      || 42.195,
+        weeks:   parseInt(localStorage.getItem('race_weeks'))     || 18,
+        peakLong:parseFloat(localStorage.getItem('race_peakLong'))|| 35,
     };
-    const EXP_OFFSETS = { beginner: 30, intermediate: 0, advanced: -10 }; // minutes
+}
 
-    const DAYS_HINTS = {
-        3: 'Minimum viable — possible but tough. Add cross-training.',
-        4: '4 days/week is the sweet spot for most runners.',
-        5: 'Great volume for sub-4 hour targets.',
-        6: 'High commitment — ensure adequate recovery.'
+// ── State ─────────────────────────────────────────────────────────────────
+let currentRace = { id:'Marathon', name:'Marathon', km:42.195, weeks:18, peakLong:35 };
+let selectedGoalHours = 4.0;
+let experience = 'intermediate';
+let trainingDays = 4;
+const EXP_OFFSETS = { beginner:15, intermediate:0, advanced:-8 };
+
+const PACE_ZONES = [
+    { name:'Easy Run',     offSec:+75, zone:'Zone 2', color:'text-green-400',   badge:'bg-green-500/20 text-green-400 border-green-500/30',   feel:'Full sentences. Nose-breathing.' },
+    { name:'Long Run',     offSec:+45, zone:'Zone 2', color:'text-emerald-400', badge:'bg-emerald-500/20 text-emerald-400 border-emerald-500/30', feel:'Chatty. Could run forever.' },
+    { name:'Race Pace',    offSec:0,   zone:'Zone 3', color:'text-orange-400',  badge:'bg-orange-500/20 text-orange-400 border-orange-500/30',  feel:'Controlled. Short sentences.' },
+    { name:'Tempo',        offSec:-20, zone:'Zone 4', color:'text-amber-400',   badge:'bg-amber-500/20 text-amber-400 border-amber-500/30',    feel:'Comfortably hard. 2-3 words.' },
+    { name:'Intervals',    offSec:-45, zone:'Zone 5', color:'text-red-400',     badge:'bg-red-500/20 text-red-400 border-red-500/30',          feel:'Hard. Single words. 3–5 min.' },
+];
+
+const CHECKLIST_ITEMS = [
+    'Medical clearance obtained (especially if 40+)',
+    'Running shoes fitted within the last 600km',
+    'Committed to the full training plan duration',
+    'Have a training partner or accountability system',
+    'Understand easy vs hard effort zones',
+    'Nutrition basics understood (fueling, hydration)',
+    'Race entry confirmed &amp; logistics planned',
+    'Recovery toolkit ready (foam roller, sleep routine)',
+];
+
+// ── Build preset grid ─────────────────────────────────────────────────────
+function buildPresetGrid() {
+    const grid = document.getElementById('presetGrid');
+    grid.innerHTML = PRESETS.map(p => `
+        <button id="preset_${p.id}" onclick="selectPreset('${p.id}')"
+                class="preset-btn text-xs font-bold py-2 px-1 rounded-lg border border-slate-600 text-slate-400 hover:text-white hover:border-slate-400 transition-all cursor-pointer bg-transparent">
+            ${p.name}
+        </button>`).join('');
+}
+
+function selectPreset(id) {
+    const p = PRESETS.find(x => x.id === id);
+    PRESETS.forEach(x => {
+        const btn = document.getElementById('preset_' + x.id);
+        if (!btn) return;
+        btn.className = x.id === id
+            ? 'preset-btn text-xs font-bold py-2 px-1 rounded-lg border border-orange-500 bg-orange-500/15 text-orange-400 transition-all cursor-pointer'
+            : 'preset-btn text-xs font-bold py-2 px-1 rounded-lg border border-slate-600 text-slate-400 hover:text-white hover:border-slate-400 transition-all cursor-pointer bg-transparent';
+    });
+    const customRow = document.getElementById('customRow');
+    if (id === 'Custom') {
+        customRow.classList.remove('hidden');
+        currentRace = {
+            id: 'Custom',
+            name: 'Custom',
+            km: parseFloat(document.getElementById('customKm').value) || 42.195,
+            weeks: parseInt(document.getElementById('customWeeks').value) || 18,
+            peakLong: parseFloat(document.getElementById('customPeak').value) || 35,
+        };
+    } else {
+        customRow.classList.add('hidden');
+        currentRace = { ...p };
+    }
+    recalculate();
+}
+
+function onCustomChange() {
+    currentRace = {
+        id: 'Custom', name: 'Custom',
+        km: parseFloat(document.getElementById('customKm').value) || 1,
+        weeks: parseInt(document.getElementById('customWeeks').value) || 8,
+        peakLong: parseFloat(document.getElementById('customPeak').value) || 10,
     };
+    recalculate();
+}
 
-    const CHECKLIST_ITEMS = [
-        'Medical clearance obtained (especially if 40+)',
-        'Running shoes fitted within the last 600km',
-        'Committed to 18 weeks of consistent training',
-        'Have a training partner or accountability system',
-        'Understand the difference between easy and hard effort',
-        'Nutrition basics understood (carb loading, gels)',
-        'Race entry confirmed &amp; travel/logistics planned',
-        'Recovery toolkit ready (foam roller, sleep routine)',
+// ── Experience / Days ─────────────────────────────────────────────────────
+function setExp(level) {
+    experience = level;
+    ['beginner','intermediate','advanced'].forEach(l => {
+        const id = 'exp' + l.charAt(0).toUpperCase() + l.slice(1);
+        document.getElementById(id).className = l === level
+            ? 'flex-1 text-xs font-bold py-2 rounded-lg border border-orange-500 bg-orange-500/15 text-orange-400 transition-all cursor-pointer'
+            : 'flex-1 text-xs font-bold py-2 rounded-lg border border-slate-600 text-slate-400 hover:text-white transition-all cursor-pointer bg-transparent';
+    });
+    recalculate();
+}
+
+function setDays(n) {
+    trainingDays = n;
+    [3,4,5,6].forEach(d => {
+        document.getElementById('days'+d).className = d === n
+            ? 'flex-1 text-xs font-bold py-2 rounded-lg border border-orange-500 bg-orange-500/15 text-orange-400 transition-all cursor-pointer'
+            : 'flex-1 text-xs font-bold py-2 rounded-lg border border-slate-600 text-slate-400 hover:text-white transition-all cursor-pointer bg-transparent';
+    });
+}
+
+// ── Prediction ────────────────────────────────────────────────────────────
+function parseRefTime(str) {
+    if (!str || !str.trim()) return null;
+    const parts = str.trim().split(':').map(Number);
+    if (parts.length === 2 && parts[0] < 10) return parts[0] * 60 + parts[1]; // M:SS
+    if (parts.length === 2) return parts[0] * 60 + parts[1];                   // HH:MM
+    if (parts.length === 3) return parts[0]*3600/60 + parts[1] + parts[2]/60;  // H:MM:SS
+    return null;
+}
+
+function riegel(t1Min, d1Km, d2Km) {
+    return t1Min * Math.pow(d2Km / d1Km, 1.06);
+}
+
+function fmtTime(totalMin) {
+    if (totalMin < 60) return `${Math.round(totalMin)} min`;
+    const h = Math.floor(totalMin / 60), m = Math.round(totalMin % 60);
+    return `${h}:${String(m).padStart(2,'0')}`;
+}
+
+function fmtPace(secPerKm) {
+    const m = Math.floor(secPerKm/60), s = Math.round(secPerKm%60);
+    return `${m}:${String(s).padStart(2,'0')}`;
+}
+
+// ── Tiers ─────────────────────────────────────────────────────────────────
+function buildTiers(raceKm) {
+    const paces = raceKm <=  10 ? [195, 255, 315, 400]
+                : raceKm <=  21 ? [225, 285, 345, 435]
+                : raceKm <=  45 ? [255, 315, 375, 480]
+                :                 [330, 420, 540, 720];
+    return [
+        { icon:'🔥', label:'Ambitious',  h: paces[0] * raceKm / 3600 },
+        { icon:'🥇', label:'Competitive',h: paces[1] * raceKm / 3600 },
+        { icon:'🥈', label:'Comfortable',h: paces[2] * raceKm / 3600 },
+        { icon:'🏅', label:'Finisher',   h: paces[3] * raceKm / 3600 },
     ];
+}
 
-    const PACE_ZONES = [
-        { name: 'Easy Run',      offsetSec: +75, zone: 'Zone 2', color: 'text-green-400',  feel: 'Full sentences. Nose-breathing.',       badge: 'bg-green-500/20 text-green-400 border-green-500/30' },
-        { name: 'Long Run',      offsetSec: +45, zone: 'Zone 2', color: 'text-emerald-400', feel: 'Chatty. Could run forever.',            badge: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30' },
-        { name: 'Marathon Pace', offsetSec:   0, zone: 'Zone 3', color: 'text-orange-400', feel: 'Controlled effort. Short sentences.',    badge: 'bg-orange-500/20 text-orange-400 border-orange-500/30' },
-        { name: 'Tempo',         offsetSec: -20, zone: 'Zone 4', color: 'text-amber-400',  feel: 'Comfortably hard. 2-3 word replies.',   badge: 'bg-amber-500/20 text-amber-400 border-amber-500/30' },
-        { name: 'VO2Max',        offsetSec: -45, zone: 'Zone 5', color: 'text-red-400',    feel: 'Hard. Single words only. 3–5 min max.', badge: 'bg-red-500/20 text-red-400 border-red-500/30' },
-    ];
+// ── Recalculate ───────────────────────────────────────────────────────────
+function recalculate() {
+    const raceKm = currentRace.km || 42.195;
+    const refTimeStr = document.getElementById('refTime').value;
+    const refDistKm  = parseFloat(document.getElementById('refDist').value);
+    const refMin = parseRefTime(refTimeStr);
 
-    function setExp(level) {
-        experience = level;
-        ['beginner','intermediate','advanced'].forEach(l => {
-            const btn = document.getElementById('exp' + l.charAt(0).toUpperCase() + l.slice(1));
-            btn.className = l === level
-                ? 'flex-1 text-xs font-bold py-2 px-2 rounded-lg border border-orange-500 bg-orange-500/15 text-orange-400 transition-all cursor-pointer'
-                : 'flex-1 text-xs font-bold py-2 px-2 rounded-lg border border-slate-600 text-slate-400 hover:text-white transition-all cursor-pointer';
-        });
-        document.getElementById('expHint').innerHTML = EXP_HINTS[level];
-        recalculate();
+    let predictedMin;
+    if (refMin && refDistKm && refMin > 1) {
+        predictedMin = riegel(refMin, refDistKm, raceKm) + EXP_OFFSETS[experience];
+    } else {
+        const defaults = { beginner: 0.08 * raceKm + (raceKm > 30 ? 30 : 5),
+                           intermediate: 0.071 * raceKm + (raceKm > 30 ? 15 : 2),
+                           advanced: 0.065 * raceKm };
+        predictedMin = Math.max(raceKm * 0.045 * 60 / 60 * 60, (defaults[experience] || 0.071 * raceKm) * 60 / 60);
+        predictedMin = defaults[experience] * 60 / 60; // in minutes
+        // Simpler: pace-based estimate
+        const pace = { beginner: 430, intermediate: 355, advanced: 310 }[experience];
+        predictedMin = (pace * raceKm) / 60;
     }
 
-    function setDays(n) {
-        trainingDays = n;
-        [3,4,5,6].forEach(d => {
-            const btn = document.getElementById('days' + d);
-            btn.className = d === n
-                ? 'flex-1 text-xs font-bold py-2 rounded-lg border border-orange-500 bg-orange-500/15 text-orange-400 transition-all cursor-pointer'
-                : 'flex-1 text-xs font-bold py-2 rounded-lg border border-slate-600 text-slate-400 hover:text-white transition-all cursor-pointer';
-        });
-        document.getElementById('daysHint').textContent = DAYS_HINTS[n];
-    }
+    document.getElementById('predictedTime').textContent = fmtTime(predictedMin);
+    document.getElementById('raceBadge').textContent = currentRace.name || 'Custom';
 
-    function parseHalfTime(str) {
-        if (!str || !str.trim()) return null;
-        const parts = str.trim().split(':');
-        if (parts.length < 2) return null;
-        const h = parseInt(parts[0]) || 0;
-        const m = parseInt(parts[1]) || 0;
-        return h * 60 + m;
-    }
+    // Rebuild tiers and auto-select closest to predicted
+    const tiers = buildTiers(raceKm);
+    const tierGrid = document.getElementById('tierGrid');
+    tierGrid.innerHTML = tiers.map((t,i) => `
+        <div class="tier-card bg-slate-900 rounded-xl p-3 text-center border-slate-700 border"
+             onclick="selectTier(this, ${t.h}, '${t.label}', '${t.icon}')" data-hours="${t.h}">
+            <div class="text-2xl mb-1">${t.icon}</div>
+            <div class="text-xs font-black text-slate-300 uppercase tracking-wide">${t.label}</div>
+            <div class="text-sm font-bold text-slate-400 mt-1">${fmtTime(t.h * 60)}</div>
+        </div>`).join('');
 
-    function predictMarathon(halfMin) {
-        // Riegel formula: T2 = T1 * (D2/D1)^1.06
-        return halfMin * Math.pow(42.195 / 21.097, 1.06);
-    }
+    // Auto-select closest tier to prediction
+    const best = tiers.reduce((a,b) => Math.abs(a.h - predictedMin/60) < Math.abs(b.h - predictedMin/60) ? a : b);
+    const bestEl = tierGrid.querySelector(`[data-hours="${best.h}"]`);
+    if (bestEl) selectTier(bestEl, best.h, best.label, best.icon);
 
-    function formatHHMM(totalMinutes) {
-        const h = Math.floor(totalMinutes / 60);
-        const m = Math.round(totalMinutes % 60);
-        return `${h}:${String(m).padStart(2, '0')}`;
-    }
+    updatePaces(selectedGoalHours);
+}
 
-    function formatPaceMMSS(secPerKm) {
-        const m = Math.floor(secPerKm / 60);
-        const s = Math.round(secPerKm % 60);
-        return `${m}:${String(s).padStart(2, '0')}`;
-    }
+function selectTier(el, hours, label, icon) {
+    selectedGoalHours = hours;
+    document.querySelectorAll('.tier-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    document.getElementById('selectedGoalDisplay').textContent = fmtTime(hours * 60);
+    document.getElementById('selectedGoalLabel').textContent = `${icon} ${label}`;
+    updatePaces(hours);
+}
 
-    function recalculate() {
-        const halfStr  = document.getElementById('halfTime').value;
-        const halfMin  = parseHalfTime(halfStr);
+function updatePaces(goalHours) {
+    const raceKm = currentRace.km || 42.195;
+    const goalSecPerKm = (goalHours * 3600) / raceKm;
+    const KM_TO_MI = 1.60934;
+    document.getElementById('paceTable').innerHTML = PACE_ZONES.map(z => {
+        const sk = goalSecPerKm + z.offSec;
+        const sm = sk * KM_TO_MI;
+        return `<tr class="hover:bg-slate-800/50 transition-colors">
+            <td class="p-3 font-bold ${z.color}">${z.name}</td>
+            <td class="p-3 font-mono font-bold text-white text-sm">${fmtPace(sk)}</td>
+            <td class="p-3 font-mono text-slate-400">${fmtPace(sm)}</td>
+            <td class="p-3"><span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${z.badge}">${z.zone}</span></td>
+            <td class="p-3 text-slate-400 hidden sm:table-cell">${z.feel}</td>
+        </tr>`;
+    }).join('');
+}
 
-        let predictedMin;
-        if (halfMin && halfMin > 60 && halfMin < 180) {
-            predictedMin = predictMarathon(halfMin) + EXP_OFFSETS[experience];
-        } else {
-            // Default estimates by experience
-            const defaults = { beginner: 5*60+30, intermediate: 4*60+15, advanced: 3*60+45 };
-            predictedMin = defaults[experience];
-        }
+function buildChecklist() {
+    document.getElementById('checklist').innerHTML = CHECKLIST_ITEMS.map((item,i) => `
+        <label class="flex items-start gap-3 bg-slate-900 rounded-xl p-3 border border-slate-700 cursor-pointer hover:border-slate-600 transition-colors">
+            <input type="checkbox" id="check${i}" onchange="updateReadiness()"
+                   class="mt-0.5 w-4 h-4 accent-orange-500 shrink-0">
+            <span class="text-xs text-slate-300 leading-relaxed">${item}</span>
+        </label>`).join('');
+}
 
-        document.getElementById('predictedTime').textContent = formatHHMM(predictedMin);
-        updatePaces(selectedGoalHours);
-    }
+function updateReadiness() {
+    const checked = [...document.querySelectorAll('#checklist input')].filter(c => c.checked).length;
+    document.getElementById('readinessScore').textContent = `${checked} / ${CHECKLIST_ITEMS.length}`;
+}
 
-    function selectTier(el, hours, label, icon) {
-        selectedGoalHours = hours;
-        document.querySelectorAll('.tier-card').forEach(c => c.classList.remove('selected'));
-        el.classList.add('selected');
-        document.getElementById('selectedGoalDisplay').textContent = formatHHMM(hours * 60);
-        document.getElementById('selectedGoalLabel').textContent = `${icon} ${label} tier selected`;
-        updatePaces(hours);
-    }
+function saveAndContinue() {
+    saveRaceConfig(currentRace);
+    localStorage.setItem('marathonGoalHours', selectedGoalHours);
+    localStorage.setItem('marathonExperience', experience);
+    localStorage.setItem('marathonTrainingDays', trainingDays);
+    window.location.href = 'gemini-code-1781405582084.html';
+}
 
-    function updatePaces(goalHours) {
-        const goalMin = goalHours * 60;
-        const goalSecPerKm = (goalMin * 60) / 42.195;
-        const KM_TO_MI = 1.60934;
-
-        const tbody = document.getElementById('paceTable');
-        tbody.innerHTML = PACE_ZONES.map(z => {
-            const secKm = goalSecPerKm + z.offsetSec;
-            const secMi = secKm * KM_TO_MI;
-            return `<tr class="pace-row transition-colors">
-                <td class="p-3 font-bold ${z.color}">${z.name}</td>
-                <td class="p-3 font-mono font-bold text-white text-sm">${formatPaceMMSS(secKm)}</td>
-                <td class="p-3 font-mono text-slate-400">${formatPaceMMSS(secMi)}</td>
-                <td class="p-3"><span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${z.badge}">${z.zone}</span></td>
-                <td class="p-3 text-slate-400 hidden sm:table-cell">${z.feel}</td>
-            </tr>`;
-        }).join('');
-    }
-
-    function buildChecklist() {
-        const container = document.getElementById('checklist');
-        container.innerHTML = CHECKLIST_ITEMS.map((item, i) => `
-            <label class="flex items-start gap-3 bg-slate-900 rounded-xl p-3 border border-slate-700 cursor-pointer hover:border-slate-600 transition-colors group">
-                <input type="checkbox" id="check${i}" onchange="updateReadiness()"
-                       class="mt-0.5 w-4 h-4 accent-orange-500 shrink-0">
-                <span class="text-xs text-slate-300 leading-relaxed group-hover:text-white transition-colors">${item}</span>
-            </label>`).join('');
-    }
-
-    function updateReadiness() {
-        const total = CHECKLIST_ITEMS.length;
-        const checked = [...document.querySelectorAll('#checklist input')].filter(c => c.checked).length;
-        document.getElementById('readinessScore').textContent = `${checked} / ${total}`;
-        const pct = checked / total;
-        const msgs = ['Check off each item to proceed.', 'Good start — keep going!', 'Getting there!', 'Nearly ready!', "You're race-ready. Let's go!"];
-        document.getElementById('readinessMsg').textContent = msgs[Math.min(Math.floor(pct * 4), 4)];
-    }
-
-    function saveAndContinue() {
-        localStorage.setItem('marathonGoalHours', selectedGoalHours);
-        localStorage.setItem('marathonExperience', experience);
-        localStorage.setItem('marathonTrainingDays', trainingDays);
-        window.location.href = 'gemini-code-1781405582084.html';
-    }
-
-    window.onload = () => {
-        buildChecklist();
-        updateReadiness();
-        recalculate();
-        selectTier(document.querySelector('[data-hours="4.0"]'), 4.0, 'Competitive', '🥇');
-    };
+// ── Init ──────────────────────────────────────────────────────────────────
+window.onload = () => {
+    buildPresetGrid();
+    buildChecklist();
+    updateReadiness();
+    // Load saved or default to Marathon
+    const saved = loadRaceConfig();
+    currentRace = saved;
+    selectPreset(saved.id);
+};
 </script>
 </body>
 </html>
