@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Race Training Lab – Weekly Planner</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
     <style>
         .energy-accent { background: linear-gradient(135deg, #ea580c 0%, #f59e0b 100%); }
         .header-bg { background: #111827; border-bottom: 3px solid #ea580c; }
@@ -22,16 +25,19 @@
 
 <header class="header-bg text-white py-5 px-6 shadow-xl">
     <div class="max-w-6xl mx-auto">
-        <div class="flex items-center gap-3">
-            <div class="energy-accent p-2 rounded-lg shrink-0">
-                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-                    <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/>
-                </svg>
+        <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="energy-accent p-2 rounded-lg shrink-0">
+                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl font-extrabold uppercase tracking-tight">Race Training Lab</h1>
+                    <p class="text-slate-400 text-xs uppercase tracking-widest mt-0.5">Training Planner</p>
+                </div>
             </div>
-            <div>
-                <h1 class="text-xl font-extrabold uppercase tracking-tight">Race Training Lab</h1>
-                <p class="text-slate-400 text-xs uppercase tracking-widest mt-0.5">Training Planner</p>
-            </div>
+            <div id="authBar" class="shrink-0"></div>
         </div>
         <nav class="flex gap-6 mt-4 border-b border-slate-800 no-print" aria-label="Activities">
             <button onclick="window.location.href='activity-1.html'" class="text-xs font-bold uppercase tracking-wider pb-3 cursor-pointer text-slate-400 hover:text-white border-b-2 border-transparent hover:border-slate-500 transition-colors bg-transparent">Activity 1: Goal Setting</button>
@@ -389,6 +395,13 @@ function renderWeek() {
             </div>
             <div>${distBadge}${paceHint}</div>
             <p class="text-[11px] text-slate-400 leading-relaxed border-t border-slate-700/50 pt-2 mt-auto">${tip}</p>
+            ${d.type !== 'Rest' && d.type !== 'Cross' ? `
+            <label class="flex items-center gap-2 mt-2 pt-2 border-t border-slate-700/40 cursor-pointer group">
+                <input type="checkbox" id="chk_${currentWeek}_${d.type}"
+                       onchange="toggleProgress(${currentWeek}, '${d.type}', this.checked)"
+                       class="w-4 h-4 rounded accent-orange-500 cursor-pointer">
+                <span class="text-[10px] font-semibold text-slate-500 group-hover:text-slate-400 transition-colors">Mark complete</span>
+            </label>` : ''}
         </div>`;
     }).join('');
 }
@@ -414,6 +427,33 @@ function setUnit(unit) {
 
 function printPlan() { window.print(); }
 
+// ── Progress tracking ─────────────────────────────────────────────────────
+let _progressCache = {};
+
+function toggleProgress(weekIdx, dayKey, done) {
+    const key = `week_${weekIdx}`;
+    if (!_progressCache[key]) _progressCache[key] = {};
+    _progressCache[key][dayKey] = done;
+    if (typeof saveProgress === 'function') saveProgress(weekIdx, dayKey, done);
+    // Visually dim the card if done
+    const chk = document.getElementById(`chk_${weekIdx}_${dayKey}`);
+    if (chk) chk.closest('.day-card').style.opacity = done ? '0.55' : '1';
+}
+
+async function loadProgressUI() {
+    if (typeof loadAllProgress !== 'function') return;
+    _progressCache = await loadAllProgress();
+    // Apply checked state to currently visible checkboxes
+    DAY_TEMPLATES.forEach(d => {
+        const chk = document.getElementById(`chk_${currentWeek}_${d.type}`);
+        if (!chk) return;
+        const key = `week_${currentWeek}`;
+        const done = !!(_progressCache[key] && _progressCache[key][d.type]);
+        chk.checked = done;
+        chk.closest('.day-card').style.opacity = done ? '0.55' : '1';
+    });
+}
+
 window.onload = () => {
     race = loadRaceConfig();
     const saved = localStorage.getItem('marathonGoalHours');
@@ -423,5 +463,6 @@ window.onload = () => {
     renderWeek();
 };
 </script>
+<script src="firebase-config.js"></script>
 </body>
 </html>
